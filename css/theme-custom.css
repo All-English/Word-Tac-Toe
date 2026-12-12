@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&display=swap");
+
+@layer theme.custom {
+  :where(html) {
+    --ui-font-body: "Parkinsans", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+      "Helvetica Neue", sans-serif;
+
+    /* Higher saturation (OPUI default is 0.5) */
+    --ui-palette-chroma: 0.85;
+
+    /* Option A: full theme-tinted surfaces, borders, and slider tracks */
+    --ui-gray-hue: var(--ui-palette-hue);
+    --ui-gray-chroma: 0.02;
+    --ui-surface: light-dark(var(--ui-color-1), var(--ui-color-14));
+    --ui-surface-elevated: light-dark(var(--ui-color-2), var(--ui-color-13));
+    --ui-surface-tonal: light-dark(var(--ui-color-3), var(--ui-color-12));
+    --ui-surface-filled: light-dark(var(--ui-color-3), var(--ui-color-15));
+    --ui-border-color: light-dark(var(--ui-color-4), var(--ui-color-11));
+    --ui-border-color-on-raised: var(--ui-border-color);
+    --ui-field-border-color: light-dark(var(--ui-color-4), var(--ui-color-11));
+    --ui-field-border-color-on-raised: var(--ui-field-border-color);
+    --ui-track-bg-color: var(--ui-surface-tonal);
+
+    /* Theme-colored buttons (severity classes like .ui-critical still override --_accent) */
+    --ui-button-accent: var(--ui-primary);
+    --ui-button-on-accent: var(--ui-on-primary);
+
+    /* Keep unchecked switch thumb clearly visible on dark tracks */
+    --ui-switch-thumb-bg-color: light-dark(var(--ui-gray-11), var(--ui-gray-5));
+  }
+
+  /* Crisp high-contrast Black & White theme (no mid-gray primary/target-sounds) */
+  html.theme-bw {
+    --ui-palette-chroma: 0;
+    --ui-gray-chroma: 0;
+    --ui-surface: light-dark(oklch(1 0 0), oklch(0.12 0 0));
+    --ui-surface-elevated: light-dark(oklch(1 0 0), oklch(0.16 0 0));
+    --ui-surface-tonal: light-dark(oklch(0.92 0 0), oklch(0.24 0 0));
+    --ui-surface-filled: light-dark(oklch(0.95 0 0), oklch(0.14 0 0));
+    --ui-border-color: light-dark(oklch(0.82 0 0), oklch(0.32 0 0));
+    --ui-border-color-on-raised: var(--ui-border-color);
+    --ui-field-border-color: light-dark(oklch(0.76 0 0), oklch(0.36 0 0));
+    --ui-field-border-color-on-raised: var(--ui-field-border-color);
+    --ui-primary: light-dark(oklch(0.12 0 0), oklch(0.99 0 0));
+    --ui-on-primary: light-dark(oklch(1 0 0), oklch(0.12 0 0));
+    --ui-primary-text: var(--ui-primary);
+    --ui-text-strong: light-dark(oklch(0.12 0 0), oklch(0.99 0 0));
+    --ui-text: light-dark(oklch(0.2 0 0), oklch(0.92 0 0));
+    --ui-choice-accent: var(--ui-primary);
+    --ui-choice-on-accent: var(--ui-on-primary);
+  }
+}

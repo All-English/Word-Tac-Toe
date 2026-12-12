@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="ui-light">
 
 <head>
   <meta charset="UTF-8">
@@ -11,29 +11,40 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Word-Tac-Toe" />
   <link rel="manifest" href="/favicon/site.webmanifest" />
-  <link rel="stylesheet" href="css/main.css?v=17">
+  <link rel="stylesheet" href="css/main.css?v=24">
 </head>
 
 <body>
   <header class="theme-switcher-container">
-    <label class="switch">
+    <label class="ui-switch">
+      <span class="ui-icon-unchecked" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </span>
+      <span class="ui-icon-checked" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </span>
       <input type="checkbox" role="switch" id="darkModeToggle">
-      <span class="label sr-only">Toggle dark mode</span>
+      <span class="ui-sr-only">Toggle dark mode</span>
     </label>
   </header>
   <main>
     <div id="view-container">
       <div id="game-setup" class="view is-active">
         <hgroup>
-          <h2 class="h3">Word-Tac-Toe</h2>
+          <h2 class="ui-h3">Word-Tac-Toe</h2>
           <p>Configure your game and start playing!</p>
         </hgroup>
         <div class="content">
           <div class="setup-column setup-col-left">
             <div class="setup-section player-setup">
-              <h4 class="h5">
+              <h4 class="ui-h5">
                 Player Setup
-                <button id="manage-sets-btn" class="icon-button small" aria-label="Manage player lists">
+                <button id="manage-sets-btn" type="button" class="ui-button ui-round ui-x-small" aria-label="Manage player lists">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
@@ -41,7 +52,7 @@
                     <polyline points="7 3 7 8 15 8"></polyline>
                   </svg>
                 </button>
-                <button id="show-stats-btn" class="icon-button small" aria-label="Show player stats">
+                <button id="show-stats-btn" type="button" class="ui-button ui-round ui-x-small" aria-label="Show player stats">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
@@ -52,8 +63,8 @@
                     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                   </svg>
                 </button>
-                <button id="randomizePlayerOrderBtn_setup" class="icon-button small" aria-label="Randomize player order">
-                  <svg viewBox="0 0 24 24" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                <button id="randomizePlayerOrderBtn_setup" type="button" class="ui-button ui-round ui-x-small" aria-label="Randomize player order">
+                  <svg width="24" height="24" viewBox="0 0 24 24" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
                     xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -91,23 +102,23 @@
               </div>
 
               <div class="add-player-container">
-                <button id="addPlayerBtn" class="button">
+                <button id="addPlayerBtn" type="button" class="ui-button">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"></line>
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                   </svg>
-                  <span>Add Player</span>
+                  <span class="ui-text">Add Player</span>
                 </button>
               </div>
 
             </div>
 
             <div class="setup-section game-mode-setup">
-              <h4 class="h5">
+              <h4 class="ui-h5">
                 Game Mode
-                <button id="randomizeGameModeBtn" class="icon-button small" aria-label="Randomize game mode">
-                  <svg viewBox="0 0 24 24" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                <button id="randomizeGameModeBtn" type="button" class="ui-button ui-round ui-x-small" aria-label="Randomize game mode">
+                  <svg width="24" height="24" viewBox="0 0 24 24" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
                     xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -156,7 +167,7 @@
               <div class="game-mode-hint-wrapper">
                 <p class="field-hint" id="gameModeHint">Get the most points.</p>
                 <div class="tooltip-container">
-                  <button type="button" class="icon-button small tooltip-trigger" aria-label="Game Mode Korean Info" aria-describedby="game-mode-tooltip-ko">
+                  <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Game Mode Korean Info" aria-describedby="game-mode-tooltip-ko">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -171,13 +182,13 @@
                 <div class="panel-inner">
                   <div id="conquestOptionsGroup" class="setting-group conquest-options">
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="conquestRotatingStarterToggle">
-                    <span class="label">Rotating Starters</span>
+                    <span class="ui-label">Rotating Starters</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Rotating Starters Info" aria-describedby="conquest-starter-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Rotating Starters Info" aria-describedby="conquest-starter-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -189,7 +200,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Rotating Starters Korean Info" aria-describedby="conquest-starter-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Rotating Starters Korean Info" aria-describedby="conquest-starter-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -203,13 +214,13 @@
                 </div>
 
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="conquestEqualRoundsToggle">
-                    <span class="label">Equal Rounds</span>
+                    <span class="ui-label">Equal Rounds</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Equal Rounds Info" aria-describedby="conquest-rounds-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Equal Rounds Info" aria-describedby="conquest-rounds-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -221,7 +232,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Equal Rounds Korean Info" aria-describedby="conquest-rounds-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Equal Rounds Korean Info" aria-describedby="conquest-rounds-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -235,13 +246,13 @@
                 </div>
 
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="conquestBlockPointsToggle" checked>
-                    <span class="label">Points for Blocks</span>
+                    <span class="ui-label">Points for Blocks</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Points for Blocks Info" aria-describedby="conquest-block-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Points for Blocks Info" aria-describedby="conquest-block-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -253,7 +264,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Points for Blocks Korean Info" aria-describedby="conquest-block-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Points for Blocks Korean Info" aria-describedby="conquest-block-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -268,13 +279,13 @@
               </div>
               <div id="stealthOptionsGroup" class="setting-group stealth-options hidden">
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="stealthRotatingStarterToggle">
-                    <span class="label">Rotating Starters</span>
+                    <span class="ui-label">Rotating Starters</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Rotating Starters Info" aria-describedby="stealth-starter-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Rotating Starters Info" aria-describedby="stealth-starter-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -286,7 +297,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Rotating Starters Korean Info" aria-describedby="stealth-starter-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Rotating Starters Korean Info" aria-describedby="stealth-starter-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -300,13 +311,13 @@
                 </div>
 
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="stealthEqualRoundsToggle">
-                    <span class="label">Equal Rounds</span>
+                    <span class="ui-label">Equal Rounds</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Equal Rounds Info" aria-describedby="stealth-rounds-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Equal Rounds Info" aria-describedby="stealth-rounds-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -318,7 +329,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Equal Rounds Korean Info" aria-describedby="stealth-rounds-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Equal Rounds Korean Info" aria-describedby="stealth-rounds-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -333,13 +344,13 @@
               </div>
               <div id="survivorOptionsGroup" class="setting-group survivor-options hidden">
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="survivorRotatingStarterToggle">
-                    <span class="label">Rotating Starters</span>
+                    <span class="ui-label">Rotating Starters</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Rotating Starters Info" aria-describedby="survivor-starter-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Rotating Starters Info" aria-describedby="survivor-starter-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -351,7 +362,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Rotating Starters Korean Info" aria-describedby="survivor-starter-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Rotating Starters Korean Info" aria-describedby="survivor-starter-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -365,13 +376,13 @@
                 </div>
 
                 <div class="option-row">
-                  <label class="switch">
+                  <label class="ui-switch">
                     <input type="checkbox" role="switch" id="survivorEqualRoundsToggle">
-                    <span class="label">Equal Rounds</span>
+                    <span class="ui-label">Equal Rounds</span>
                   </label>
                   <div class="tooltip-group">
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Equal Rounds Info" aria-describedby="survivor-equal-rounds-tooltip">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Equal Rounds Info" aria-describedby="survivor-equal-rounds-tooltip">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -383,7 +394,7 @@
                       </div>
                     </div>
                     <div class="tooltip-container">
-                      <button type="button" class="icon-button small tooltip-trigger" aria-label="Equal Rounds Korean Info" aria-describedby="survivor-equal-rounds-tooltip-ko">
+                      <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Equal Rounds Korean Info" aria-describedby="survivor-equal-rounds-tooltip-ko">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -401,10 +412,10 @@
             </div>
 
             <div class="setup-section api-settings collapsible" id="api-settings-section">
-              <h4 class="h5">
+              <h4 class="ui-h5">
                 <span id="api-settings-heading">API Settings</span>
                 <span class="setup-section-badge" id="api-key-badge" style="display: none;">Key Saved</span>
-                <button type="button" class="icon-button small collapse-btn" id="api-settings-toggle" aria-label="Toggle API Settings" aria-expanded="false" aria-controls="api-settings-collapse">
+                <button type="button" class="ui-button ui-round ui-x-small collapse-btn" id="api-settings-toggle" aria-label="Toggle API Settings" aria-expanded="false" aria-controls="api-settings-collapse">
                   <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
@@ -412,14 +423,16 @@
               </h4>
               <div id="api-settings-collapse" class="collapsible-wrapper" role="region" aria-labelledby="api-settings-toggle">
                 <div class="collapsible-content">
-                  <label class="field" id="api-key-field">
-                    <span class="label">ElevenLabs API Key</span>
-                    <input type="password" id="elevenlabs-api-key" name="elevenlabs-api-key" autocomplete="off"
-                      placeholder="Paste your key here...">
-                  </label>
+                  <div class="ui-field" id="api-key-field">
+                    <label class="ui-label" for="elevenlabs-api-key">ElevenLabs API Key</label>
+                    <span class="ui-field-container">
+                      <input type="password" id="elevenlabs-api-key" name="elevenlabs-api-key" autocomplete="off"
+                        placeholder="Paste your key here...">
+                    </span>
+                  </div>
                   <div class="api-actions">
-                    <button id="save-api-key-btn" type="button" class="button outlined small">Save & Verify</button>
-                    <button id="remove-api-key-btn" type="button" class="button outlined small danger" style="display: none;">Remove Key</button>
+                    <button id="save-api-key-btn" type="button" class="ui-button ui-outlined ui-small">Save & Verify</button>
+                    <button id="remove-api-key-btn" type="button" class="ui-button ui-outlined ui-small ui-critical" style="display: none;">Remove Key</button>
                     <span id="api-key-status" class="api-status-msg"></span>
                   </div>
                   <p class="field-hint">(Optional) An ElevenLabs API key is needed for a high quality voice. <br> Your key is
@@ -429,10 +442,10 @@
             </div>
 
             <div class="setup-section sync-settings collapsible" id="sync-settings-section">
-              <h4 class="h5">
+              <h4 class="ui-h5">
                 <span id="sync-settings-heading">Cloud Sync</span>
                 <span class="setup-section-badge" id="sync-active-badge" style="display: none;">Connected</span>
-                <button type="button" class="icon-button small collapse-btn" id="sync-settings-toggle" aria-label="Toggle Cloud Sync" aria-expanded="false" aria-controls="sync-settings-collapse">
+                <button type="button" class="ui-button ui-round ui-x-small collapse-btn" id="sync-settings-toggle" aria-label="Toggle Cloud Sync" aria-expanded="false" aria-controls="sync-settings-collapse">
                   <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
@@ -440,21 +453,25 @@
               </h4>
               <div id="sync-settings-collapse" class="collapsible-wrapper" role="region" aria-labelledby="sync-settings-toggle">
                 <div class="collapsible-content">
-                  <p style="font-size: 0.73rem; color: var(--text-muted, #94a3b8); line-height: 1.35; margin: 0 0 0.55rem 0;">
+                  <p style="font-size: 0.73rem; color: var(--ui-text, #94a3b8); line-height: 1.35; margin: 0 0 0.55rem 0;">
                     Pick your own unique Sync Code (e.g. your name or school) to sync class rosters, attendance, and active units in real-time across all your devices and games.
                   </p>
-                  <label class="field">
-                    <span class="label">Sync Code <span style="font-size: 0.72rem; font-weight: normal; opacity: 0.85;">(choose your own)</span></span>
-                    <input type="text" id="sync-code-input" name="sync-code" placeholder="Pick a code (e.g. teacher-sarah)" autocomplete="off">
-                  </label>
-                  <label class="field">
-                    <span class="label">4-Digit PIN <span style="font-size: 0.72rem; font-weight: normal; opacity: 0.85;">(optional lock)</span></span>
-                    <input type="password" id="sync-pin-input" name="sync-pin" placeholder="Optional PIN to protect code" maxlength="4" inputmode="numeric" autocomplete="off">
-                  </label>
+                  <div class="ui-field">
+                    <label class="ui-label" for="sync-code-input">Sync Code <span style="font-size: 0.72rem; font-weight: normal; opacity: 0.85;">(choose your own)</span></label>
+                    <span class="ui-field-container">
+                      <input type="text" id="sync-code-input" name="sync-code" placeholder="Pick a code (e.g. teacher-sarah)" autocomplete="off">
+                    </span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="sync-pin-input">4-Digit PIN <span style="font-size: 0.72rem; font-weight: normal; opacity: 0.85;">(optional lock)</span></label>
+                    <span class="ui-field-container">
+                      <input type="password" id="sync-pin-input" name="sync-pin" placeholder="Optional PIN to protect code" maxlength="4" inputmode="numeric" autocomplete="off">
+                    </span>
+                  </div>
                   <div class="sync-actions" style="display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
-                    <button id="connect-sync-btn" type="button" class="button outlined small">Connect Existing</button>
-                    <button id="create-sync-btn" type="button" class="button outlined small">Create New</button>
-                    <button id="disconnect-sync-btn" type="button" class="button outlined small" style="display: none;">Disconnect</button>
+                    <button id="connect-sync-btn" type="button" class="ui-button ui-outlined ui-small">Connect Existing</button>
+                    <button id="create-sync-btn" type="button" class="ui-button ui-outlined ui-small">Create New</button>
+                    <button id="disconnect-sync-btn" type="button" class="ui-button ui-outlined ui-small" style="display: none;">Disconnect</button>
                     <span id="sync-status" class="sync-status-msg"></span>
                   </div>
                   <p class="field-hint" style="margin-top: 0.4rem;">
@@ -467,15 +484,15 @@
 
           <div class="setup-column setup-col-right">
             <div class="setup-section word-selection">
-              <h4 class="h5">
+              <h4 class="ui-h5">
                 Word Selection
-                <button type="button" id="reset-units-btn" class="icon-button small" aria-label="Reset all units" title="Reset all units">
+                <button type="button" id="reset-units-btn" class="ui-button ui-round ui-x-small" aria-label="Reset all units" title="Reset all units">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
                     <path d="M3 3v5h5"></path>
                   </svg>
                 </button>
-                <button type="button" id="manage-books-btn" class="icon-button small" aria-label="Manage textbook series visibility" title="Manage Books" style="display: none;">
+                <button type="button" id="manage-books-btn" class="ui-button ui-round ui-x-small" aria-label="Manage textbook series visibility" title="Manage Books" style="display: none;">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
@@ -483,10 +500,14 @@
                 </button>
               </h4>
               <div class="word-selection-container">
-                <label class="field book-selection-field" id="book-select-field" style="display: none; width: 100%; max-width: 320px; margin-bottom: 0.5rem;">
-                  <span class="label">Textbook Series</span>
-                  <select id="book-select" class="book-select"></select>
-                </label>
+                <div class="ui-field book-selection-field" id="book-select-field" style="display: none; width: 100%; max-width: 320px; margin-bottom: 0.5rem;">
+                  <label class="ui-label" for="book-select">Textbook Series</label>
+                  <span class="ui-field-container">
+                    <select id="book-select" class="book-select">
+                      <button><selectedcontent></selectedcontent></button>
+                    </select>
+                  </span>
+                </div>
 
                 <!-- Level Tabs Navigation -->
                 <div id="unit-level-tabs" class="unit-level-tabs" role="tablist" aria-label="Textbook Levels">
@@ -494,7 +515,7 @@
 
                 <!-- Active Level Toolbar -->
                 <div id="active-level-toolbar" class="active-level-toolbar">
-                  <button type="button" id="toggle-level-all-btn" class="button outlined small toggle-level-all-btn">Select All</button>
+                  <button type="button" id="toggle-level-all-btn" class="ui-button ui-outlined ui-small toggle-level-all-btn">Select All</button>
                 </div>
 
                 <!-- Unit Chips Grid -->
@@ -504,10 +525,10 @@
             </div>
 
             <div class="setup-section game-rules">
-              <h4 class="h5">
+              <h4 class="ui-h5">
                 Game Rules
-                <button id="randomizeBoardSizeBtn" class="icon-button small" aria-label="Randomize game board size">
-                  <svg viewBox="0 0 24 24" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
+                <button id="randomizeBoardSizeBtn" type="button" class="ui-button ui-round ui-x-small" aria-label="Randomize game board size">
+                  <svg width="24" height="24" viewBox="0 0 24 24" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
                     xmlns:xlink="http://www.w3.org/1999/xlink" fill="currentColor">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -540,25 +561,27 @@
                 </button>
               </h4>
               <div class="range-container">
-                <label class="range">
-                  <div class="range-label-container">
-                    <span class="label">Board Size: </span><span id="gridSizeValue">5x5</span>
-                  </div>
-                  <input type="range" id="gridSize" min="3" max="10" value="5">
-                </label>
+                <div class="ui-field">
+                  <label class="ui-label" for="gridSize">Board Size:</label>
+                  <span id="gridSizeValue" class="range-value">5x5</span>
+                  <span class="ui-field-container">
+                    <input type="range" id="gridSize" min="3" max="10" value="5">
+                  </span>
+                </div>
               </div>
               <div class="range-container">
-                <label class="range">
-                  <div class="range-label-container">
-                    <span class="label">Words in a Row: </span><span id="matchLengthValue">3</span>
-                  </div>
-                  <input type="range" id="matchLength" min="2" max="5" value="3">
-                </label>
+                <div class="ui-field">
+                  <label class="ui-label" for="matchLength">Words in a Row:</label>
+                  <span id="matchLengthValue" class="range-value">3</span>
+                  <span class="ui-field-container">
+                    <input type="range" id="matchLength" min="2" max="5" value="3">
+                  </span>
+                </div>
               </div>
               <p class="field-hint">
                 The number of words in a row to score a point.
                 <span class="tooltip-container inline-tooltip">
-                  <button type="button" class="icon-button small tooltip-trigger" aria-label="Words in a Row Korean Info" aria-describedby="match-length-tooltip-ko">
+                  <button type="button" class="ui-button ui-round ui-x-small tooltip-trigger" aria-label="Words in a Row Korean Info" aria-describedby="match-length-tooltip-ko">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-weight="700" fill="currentColor" stroke="none">한</text>
@@ -572,61 +595,67 @@
             </div>
 
             <div class="setup-section audio-settings">
-              <h4 class="h5">Audio & Speech</h4>
+              <h4 class="ui-h5">Audio & Speech</h4>
               <div class="setting-group audio-toggles-group">
-                <label class="switch">
+                <label class="ui-switch">
                   <input type="checkbox" role="switch" id="soundFxToggle" checked>
-                  <span class="label">SoundFX</span>
+                  <span class="ui-label">SoundFX</span>
                 </label>
-                <label class="switch">
+                <label class="ui-switch">
                   <input type="checkbox" role="switch" id="pronounceWordsToggle" checked>
-                  <span class="label">Pronounce Words</span>
+                  <span class="ui-label">Pronounce Words</span>
                 </label>
-                <label class="field word-voice-field" id="wordVoiceModeGroup">
-                  <span class="label">Word Voice</span>
-                  <select id="wordVoiceModeSelect">
-                    <option value="mixed" selected>Mixed (Official + 3 AI Voices)</option>
-                    <option value="official">Official Voice Only</option>
-                    <option value="ai">AI Voices Only (3 Voices)</option>
-                  </select>
-                </label>
+                <div class="ui-field word-voice-field" id="wordVoiceModeGroup">
+                  <label class="ui-label" for="wordVoiceModeSelect">Word Voice</label>
+                  <span class="ui-field-container">
+                    <select id="wordVoiceModeSelect">
+                      <button><selectedcontent></selectedcontent></button>
+                      <option value="mixed" selected>Mixed (Official + 3 AI Voices)</option>
+                      <option value="official">Official Voice Only</option>
+                      <option value="ai">AI Voices Only (3 Voices)</option>
+                    </select>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="actions">
-          <div class="button-group">
-            <button id="resetSettingsBtn" class="button outlined">Reset Settings</button>
-            <button id="startGameBtn" class="button filled">Start Game</button>
+          <div class="ui-layout-row ui-align-center button-group">
+            <button id="resetSettingsBtn" type="button" class="ui-button ui-outlined">Reset Settings</button>
+            <button id="startGameBtn" type="button" class="ui-button ui-filled">Start Game</button>
           </div>
         </div>
       </div>
 
-      <label class="field" id="main-theme-selector">
-        <span class="label">Theme Color</span>
-        <select id="themeHueSelect">
-          <option value="bw">Black & White</option>
-          <option value="var(--oklch-red)">Red</option>
-          <option value="var(--oklch-pink)">Pink</option>
-          <option value="var(--oklch-purple)">Purple</option>
-          <option value="var(--oklch-violet)">Violet</option>
-          <option value="var(--oklch-indigo)" selected>Indigo</option>
-          <option value="var(--oklch-blue)">Blue</option>
-          <option value="var(--oklch-cyan)">Cyan</option>
-          <option value="var(--oklch-teal)">Teal</option>
-          <option value="var(--oklch-green)">Green</option>
-          <option value="var(--oklch-lime)">Lime</option>
-          <option value="var(--oklch-yellow)">Yellow</option>
-          <option value="var(--oklch-orange)">Orange</option>
-        </select>
-      </label>
+      <div class="ui-field" id="main-theme-selector">
+        <label class="ui-label" for="themeHueSelect">Theme Color</label>
+        <span class="ui-field-container">
+          <select id="themeHueSelect">
+            <button><selectedcontent></selectedcontent></button>
+            <option value="bw">Black & White</option>
+            <option value="25">Red</option>
+            <option value="350">Pink</option>
+            <option value="310">Purple</option>
+            <option value="290">Violet</option>
+            <option value="270" selected>Indigo</option>
+            <option value="240">Blue</option>
+            <option value="210">Cyan</option>
+            <option value="185">Teal</option>
+            <option value="145">Green</option>
+            <option value="125">Lime</option>
+            <option value="100">Yellow</option>
+            <option value="75">Orange</option>
+          </select>
+        </span>
+      </div>
 
       <div id="game-view" class="view">
         <div id="reorder-controls" class="hidden">
-          <div class="button-group">
-            <button id="randomizeOrderBtn_game" class="button outlined">Randomize Order</button>
-            <button id="startGameBtn_game" class="button filled">Start New Game</button>
+          <div class="ui-layout-row ui-align-center button-group">
+            <button id="randomizeOrderBtn_game" type="button" class="ui-button ui-outlined">Randomize Order</button>
+            <button id="startGameBtn_game" type="button" class="ui-button ui-filled">Start New Game</button>
           </div>
         </div>
 
@@ -637,28 +666,31 @@
         </div>
 
         <div id="game-controls">
-          <button id="resetGameBtn" class="button outlined">Reset Game</button>
-          <button id="settings-btn" class="button">Back to Settings</button>
+          <button id="resetGameBtn" type="button" class="ui-button ui-outlined">Reset Game</button>
+          <button id="settings-btn" type="button" class="ui-button">Back to Settings</button>
         </div>
       </div>
 
       <div id="stats-view" class="view">
-        <div class="card outlined">
-          <hgroup>
-            <h2 class="h3">Player Statistics</h2>
+        <div class="ui-card ui-outlined">
+          <hgroup class="ui-header">
+            <h2 class="ui-h3">Player Statistics</h2>
           </hgroup>
-          <div class="content">
-            <label class="field">
-              <span class="label">Select Player to View</span>
-              <select id="stats-player-select">
-                <option value="">--No players found--</option>
-              </select>
-            </label>
+          <div class="ui-content">
+            <div class="ui-field">
+              <label class="ui-label" for="stats-player-select">Select Player to View</label>
+              <span class="ui-field-container">
+                <select id="stats-player-select">
+                  <button><selectedcontent></selectedcontent></button>
+                  <option value="">--No players found--</option>
+                </select>
+              </span>
+            </div>
             <div id="stats-display-area">
             </div>
           </div>
-          <div class="actions">
-            <button id="back-to-setup-btn" class="button">Back to Setup</button>
+          <div class="ui-actions">
+            <button id="back-to-setup-btn" type="button" class="ui-button">Back to Setup</button>
           </div>
         </div>
       </div>
@@ -673,91 +705,92 @@
     </div>
   </footer>
 
-  <dialog id="game-over-dialog" class="card elevated">
-    <hgroup>
-      <h2 id="dialog-title" class="h4"></h2>
-    </hgroup>
-    <div id="dialog-content" class="content">
+  <opui-toaster id="feedback-toaster" class="ui-toaster ui-align-center">
+    <ol popover="manual"></ol>
+    <div class="ui-sr-only" role="status"></div>
+    <div class="ui-sr-only" role="alert"></div>
+  </opui-toaster>
+
+  <dialog id="game-over-dialog" class="ui-dialog ui-elevated" aria-labelledby="dialog-title">
+    <div class="ui-header">
+      <h2 id="dialog-title"></h2>
     </div>
-    <div class="actions">
-      <button id="close-dialog-btn" class="button outlined">Close</button>
-      <button id="play-again-btn" class="button">Play Again</button>
+    <div id="dialog-content" class="ui-content">
+    </div>
+    <div class="ui-footer">
+      <button id="close-dialog-btn" type="button" class="ui-button ui-outlined">Close</button>
+      <button id="play-again-btn" type="button" class="ui-button">Play Again</button>
     </div>
   </dialog>
 
-  <dialog id="manage-books-dialog" class="card elevated manage-books-dialog">
-    <div class="manage-books-header">
-      <h3 class="h4" style="margin: 0;">Manage Books</h3>
-      <button id="close-manage-books-btn" class="icon-button" aria-label="Close">
+  <dialog id="manage-books-dialog" class="ui-dialog ui-elevated manage-books-dialog" aria-labelledby="manage-books-title">
+    <div class="ui-header">
+      <h2 id="manage-books-title">Manage Books</h2>
+      <button id="close-manage-books-btn" type="button" class="ui-button ui-round ui-small" aria-label="Close">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
-    <p class="field-hint">Select which textbook series appear in Word-Tac-Toe.</p>
-    <div id="manage-books-list" class="manage-books-list"></div>
-    <div class="manage-books-actions">
-      <button id="done-manage-books-btn" class="button">Done</button>
+    <div class="ui-content">
+      <p class="field-hint">Select which textbook series appear in Word-Tac-Toe.</p>
+      <div id="manage-books-list" class="manage-books-list"></div>
+    </div>
+    <div class="ui-footer">
+      <button id="done-manage-books-btn" type="button" class="ui-button">Done</button>
     </div>
   </dialog>
 
-  <dialog id="player-sets-dialog" class="card elevated side-drawer">
-    <button id="close-sets-dialog-btn" class="icon-button" aria-label="Close">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-    <hgroup>
-      <h2 class="h4">Manage Player Lists</h2>
-    </hgroup>
-    <div class="content">
-      <div id="saved-sets-list">
-      </div>
-      <div class="save-set-action">
-        <label class="field">
-          <span class="label">List Name</span>
-          <input type="text" id="save-set-name-input" placeholder="e.g. MWF 4:00 or TTh 6:50">
-        </label>
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.35rem;">
-          <label class="field" style="flex: 1; margin: 0;">
-            <span class="label" style="font-size: 0.75rem;">Start Time</span>
-            <input type="time" id="save-set-start-time" value="15:00">
-          </label>
-          <label class="field" style="flex: 1; margin: 0;">
-            <span class="label" style="font-size: 0.75rem;">End Time</span>
-            <input type="time" id="save-set-end-time" value="16:00">
-          </label>
-        </div>
-        <div id="save-set-days-container" style="display: flex; gap: 0.25rem; margin-top: 0.4rem; flex-wrap: wrap;"></div>
-        <button id="save-set-btn" class="button filled" style="margin-top: 0.75rem;">Save List &amp; Schedule</button>
-      </div>
-    </div>
-  </dialog>
-
-  <article popover="manual" id="feedback-snackbar" class="snackbar end-center" role="status">
-    <div class="content">
-      <p id="snackbar-message"></p>
-    </div>
-    <div class="actions">
-      <button id="snackbar-action-btn" class="button"></button>
-    
-      <button class="icon-button" popovertarget="feedback-snackbar" popovertargetaction="hide">
-        <span class="sr-only">Close</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <dialog id="player-sets-dialog" class="ui-drawer ui-inline-end" aria-labelledby="player-sets-title">
+    <div class="ui-header">
+      <h2 id="player-sets-title">Manage Player Lists</h2>
+      <button id="close-sets-dialog-btn" type="button" class="ui-button ui-round ui-small" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
-    </article>
+    <div class="ui-content">
+      <div id="saved-sets-list">
+      </div>
+      <div class="save-set-action">
+        <div class="ui-field">
+          <label class="ui-label" for="save-set-name-input">List Name</label>
+          <span class="ui-field-container">
+            <input type="text" id="save-set-name-input" placeholder="e.g. MWF 4:00 or TTh 6:50">
+          </span>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.35rem;">
+          <div class="ui-field" style="flex: 1; margin: 0;">
+            <label class="ui-label" for="save-set-start-time" style="font-size: 0.75rem;">Start Time</label>
+            <span class="ui-field-container">
+              <input type="time" id="save-set-start-time" value="15:00">
+            </span>
+          </div>
+          <div class="ui-field" style="flex: 1; margin: 0;">
+            <label class="ui-label" for="save-set-end-time" style="font-size: 0.75rem;">End Time</label>
+            <span class="ui-field-container">
+              <input type="time" id="save-set-end-time" value="16:00">
+            </span>
+          </div>
+        </div>
+        <div id="save-set-days-container" style="display: flex; gap: 0.25rem; margin-top: 0.4rem; flex-wrap: wrap;"></div>
+        <button id="save-set-btn" type="button" class="ui-button ui-filled" style="margin-top: 0.75rem;">Save List &amp; Schedule</button>
+      </div>
+    </div>
+    <opui-toaster id="player-sets-toaster" class="ui-toaster ui-align-center">
+      <ol popover="manual"></ol>
+      <div class="ui-sr-only" role="status"></div>
+      <div class="ui-sr-only" role="alert"></div>
+    </opui-toaster>
+  </dialog>
 
   <script src="shared-class-sync.js?v=2.9"></script>
   <script>window.SharedClassSync?.isTimestampInCurrentClassSession || document.write('<script src="https://all-english-media.allenglish.link/shared/class-sync.js?v=2.9"><\/script>');</script>
-  <script src="main.js?v=23" type="module" defer></script>
+  <script src="main.js?v=26" type="module" defer></script>
 </body>
 
 </html>

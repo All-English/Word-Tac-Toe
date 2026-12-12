@@ -1,4 +1,5 @@
 import { smartPhonicsWordBank, initSmartPhonicsWordBank, playerSymbols, englishVoices } from "./config.js"
+import { toast } from "./css/opui/elements/toaster.js"
 
 const PLAYER_SETS_KEY = "phonics_player_sets"
 const SHARED_SETS_KEY = "shared_player_sets"
@@ -171,7 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     toggleSectionCollapsed(apiSettingsSection, apiSettingsToggle)
   })
 
-  const apiSettingsHeader = document.querySelector("#api-settings-section > .h5")
+  const apiSettingsHeader = document.querySelector("#api-settings-section > .ui-h5")
   apiSettingsHeader?.addEventListener("click", () => {
     toggleSectionCollapsed(apiSettingsSection, apiSettingsToggle)
   })
@@ -181,7 +182,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     toggleSectionCollapsed(syncSettingsSection, syncSettingsToggle)
   })
 
-  const syncSettingsHeader = document.querySelector("#sync-settings-section > .h5")
+  const syncSettingsHeader = document.querySelector("#sync-settings-section > .ui-h5")
   syncSettingsHeader?.addEventListener("click", () => {
     toggleSectionCollapsed(syncSettingsSection, syncSettingsToggle)
   })
@@ -540,8 +541,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const backToSetupBtn = document.getElementById("back-to-setup-btn")
   const statsPlayerSelect = document.getElementById("stats-player-select")
   const statsDisplayArea = document.getElementById("stats-display-area")
-  const feedbackSnackbar = document.getElementById("feedback-snackbar")
-  const snackbarMessage = document.getElementById("snackbar-message")
   const randomizeBoardSizeBtn = document.getElementById("randomizeBoardSizeBtn")
   let userSetConquestRotatingStarters = false
   let userSetStealthRotatingStarters = false
@@ -896,7 +895,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (!cell) {
         cell = document.createElement("button")
-        cell.classList.add("button", "cell")
+        cell.type = "button"
+        cell.classList.add("cell")
         cell.dataset.index = i
         cell.addEventListener("click", handleCellClick)
         gameBoard.appendChild(cell)
@@ -1030,25 +1030,32 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!playerBlock) {
         playerBlock = document.createElement("div")
         playerBlock.id = `player-info-block-${i}`
-        playerBlock.className = "card outlined player-info-block"
-        playerBlock.classList.add("badge")
+        playerBlock.className = "ui-badge player-info-block"
         playerBlock.innerHTML = `
-          <hgroup><h3 data-role="name"></h3></hgroup>
-          <div class="content" data-role="score"></div>
+          <div class="ui-card ui-outlined player-info-card">
+            <hgroup class="ui-header"><h3 data-role="name"></h3></hgroup>
+            <div class="ui-content" data-role="score"></div>
+          </div>
+          <span class="ui-floating">
+            <span class="ui-indicator" data-role="symbol"></span>
+          </span>
         `
       }
 
       playerBlock.dataset.index = i
-      playerBlock.setAttribute("aria-label", playerSymbols[i])
+      playerBlock.removeAttribute("aria-label")
 
       const nameEl = playerBlock.querySelector('[data-role="name"]')
       if (nameEl) nameEl.textContent = playerNames[i]
       const scoreEl = playerBlock.querySelector('[data-role="score"]')
       if (scoreEl) scoreEl.textContent = scores[i]
+      const symbolEl = playerBlock.querySelector('[data-role="symbol"]')
+      if (symbolEl) symbolEl.textContent = playerSymbols[i]
 
       playerBlock.style.setProperty("--player-color", playerColors[i])
-      if (playerRadii && playerRadii[i]) {
-        playerBlock.style.borderRadius = playerRadii[i]
+      const cardEl = playerBlock.querySelector(".player-info-card")
+      if (cardEl && playerRadii && playerRadii[i]) {
+        cardEl.style.borderRadius = playerRadii[i]
       }
 
       playerBlock.classList.toggle(
@@ -1174,11 +1181,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     setTimeout(() => popup.remove(), 2500)
   }
 
+  function clearSelectOptions(selectEl) {
+    if (!selectEl) return
+    Array.from(selectEl.children).forEach((child) => {
+      if (child.tagName === "OPTION" || child.tagName === "OPTGROUP") {
+        child.remove()
+      }
+    })
+  }
+
   function renderStatsView() {
     const stats = getStats()
     const playerIds = Object.keys(stats)
 
-    statsPlayerSelect.innerHTML = ""
+    clearSelectOptions(statsPlayerSelect)
     if (playerIds.length === 0) {
       const option = document.createElement("option")
       option.textContent = "-- No stats saved --"
@@ -1226,7 +1242,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           return "<p class='field-hint'>No games played in this configuration.</p>"
 
         let tableHTML =
-          "<table><thead><tr><th>Board Config</th><th>" +
+          '<table class="ui-table"><thead><tr><th>Board Config</th><th>' +
           (mode === "Stealth" ? "Best Score (Low)" : "High Score") +
           "</th><th>Avg. Points</th></tr></thead><tbody>"
         for (const key in configs) {
@@ -1247,27 +1263,27 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       statsDisplayArea.innerHTML = `
       <div class="stats-section">
-        <h4 class="h5">Overall Stats</h4>
-        <ul class="definition-list">
-          <li><span class="term">Win Percentage</span><hr><span class="description">${
+        <h4 class="ui-h5">Overall Stats</h4>
+        <dl class="ui-description-list ui-leader-solid">
+          <div><dt>Win Percentage</dt><dd>${
             playerData.gamesPlayed > 0
               ? ((playerData.wins / playerData.gamesPlayed) * 100).toFixed(0)
               : 0
-          }%</span></li>
-          <li><span class="term">Games Won</span><hr><span class="description">${
+          }%</dd></div>
+          <div><dt>Games Won</dt><dd>${
             playerData.wins
-          } of ${playerData.gamesPlayed}</span></li>
-          <li><span class="term">Longest Win Streak</span><hr><span class="description">${
+          } of ${playerData.gamesPlayed}</dd></div>
+          <div><dt>Longest Win Streak</dt><dd>${
             playerData.longestWinStreak
-          }</span></li>
-          <li><span class="term">Nemesis</span><hr><span class="description">${nemesisDisplay}</span></li>
-        </ul>
+          }</dd></div>
+          <div><dt>Nemesis</dt><dd>${nemesisDisplay}</dd></div>
+        </dl>
       </div>
 
       <div class="stats-section">
-        <h4 class="h5">Conquest Mode</h4>
-        <ul class="definition-list">
-          <li><span class="term">Win %</span><hr><span class="description">${
+        <h4 class="ui-h5">Conquest Mode</h4>
+        <dl class="ui-description-list ui-leader-solid">
+          <div><dt>Win %</dt><dd>${
             playerData.modes.conquest.gamesPlayed > 0
               ? (
                   (playerData.modes.conquest.wins /
@@ -1275,21 +1291,21 @@ document.addEventListener("DOMContentLoaded", async () => {
                   100
                 ).toFixed(0)
               : 0
-          }%</span></li>
-          <li><span class="term">Total Blocks</span><hr><span class="description">${
+          }%</dd></div>
+          <div><dt>Total Blocks</dt><dd>${
             playerData.modes.conquest.totalBlocks
-          }</span></li>
-          <li><span class="term">Multi-Line Scores (2/3/4/5/6+)</span><hr><span class="description">${Object.values(
+          }</dd></div>
+          <div><dt>Multi-Line Scores (2/3/4/5/6+)</dt><dd>${Object.values(
             playerData.modes.conquest.multiLineScoreCounts,
-          ).join(" / ")}</span></li>
-        </ul>
+          ).join(" / ")}</dd></div>
+        </dl>
         ${buildConfigTable(playerData.modes.conquest.configs, "Conquest")}
       </div>
       
       <div class="stats-section">
-        <h4 class="h5">Stealth Mode</h4>
-        <ul class="definition-list">
-          <li><span class="term">Win %</span><hr><span class="description">${
+        <h4 class="ui-h5">Stealth Mode</h4>
+        <dl class="ui-description-list ui-leader-solid">
+          <div><dt>Win %</dt><dd>${
             playerData.modes.stealth.gamesPlayed > 0
               ? (
                   (playerData.modes.stealth.wins /
@@ -1297,18 +1313,18 @@ document.addEventListener("DOMContentLoaded", async () => {
                   100
                 ).toFixed(0)
               : 0
-          }%</span></li>
-          <li><span class="term">"Perfect Stealth" Games</span><hr><span class="description">${
+          }%</dd></div>
+          <div><dt>"Perfect Stealth" Games</dt><dd>${
             playerData.modes.stealth.perfectStealthGames
-          }</span></li>
-        </ul>
+          }</dd></div>
+        </dl>
         ${buildConfigTable(playerData.modes.stealth.configs, "Stealth")}
       </div>
       
       <div class="stats-section">
-        <h4 class="h5">Classic Mode</h4>
-        <ul class="definition-list">
-           <li><span class="term">Win %</span><hr><span class="description">${
+        <h4 class="ui-h5">Classic Mode</h4>
+        <dl class="ui-description-list ui-leader-solid">
+           <div><dt>Win %</dt><dd>${
              playerData.modes.classic.gamesPlayed > 0
                ? (
                    (playerData.modes.classic.wins /
@@ -1316,22 +1332,22 @@ document.addEventListener("DOMContentLoaded", async () => {
                    100
                  ).toFixed(0)
                : 0
-           }%</span></li>
-           <li><span class="term">Quickest Win</span><hr><span class="description">${
+           }%</dd></div>
+           <div><dt>Quickest Win</dt><dd>${
              playerData.modes.classic.quickestWin !== null
                ? `${playerData.modes.classic.quickestWin} turns`
                : "N/A"
-           }</span></li>
-           <li><span class="term">Total Blocks</span><hr><span class="description">${
+           }</dd></div>
+           <div><dt>Total Blocks</dt><dd>${
              playerData.modes.classic.totalBlocks
-           }</span></li>
-        </ul>
+           }</dd></div>
+        </dl>
       </div>
       
       <div class="stats-section">
-        <h4 class="h5">Survivor Mode</h4>
-        <ul class="definition-list">
-           <li><span class="term">Win %</span><hr><span class="description">${
+        <h4 class="ui-h5">Survivor Mode</h4>
+        <dl class="ui-description-list ui-leader-solid">
+           <div><dt>Win %</dt><dd>${
              playerData.modes.survivor.gamesPlayed > 0
                ? (
                    (playerData.modes.survivor.wins /
@@ -1339,19 +1355,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                    100
                  ).toFixed(0)
                : 0
-           }%</span></li>
-          <li><span class="term">Avg. Finishing Place</span><hr><span class="description">${
+           }%</dd></div>
+          <div><dt>Avg. Finishing Place</dt><dd>${
             playerData.modes.survivor.gamesFinished > 0
               ? (
                   playerData.modes.survivor.totalSurvivalRank /
                   playerData.modes.survivor.gamesFinished
                 ).toFixed(2)
               : "N/A"
-          }</span></li>
-           <li><span class="term">Total Blocks</span><hr><span class="description">${
+          }</dd></div>
+           <div><dt>Total Blocks</dt><dd>${
              playerData.modes.survivor.totalBlocks
-           }</span></li>
-        </ul>
+           }</dd></div>
+        </dl>
       </div>
     `
     }
@@ -2468,43 +2484,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // --- UTILITY FUNCTIONS ---
 
-  let snackbarTimer // This will hold our auto-hide timer
-  let currentSnackbarAction = null // This will hold our action listener for cleanup
-
   function showSnackbar(message, action = null) {
-    clearTimeout(snackbarTimer) // Clear any previous auto-hide timer
-
-    const actionBtn = document.getElementById("snackbar-action-btn")
-
-    // Clean up any previous action listener to prevent memory leaks
-    if (currentSnackbarAction) {
-      actionBtn.removeEventListener("click", currentSnackbarAction)
-    }
-
-    if (action && action.text && typeof action.callback === "function") {
-      actionBtn.textContent = action.text
-      actionBtn.style.display = "inline-flex"
-
-      // Define the new action
-      currentSnackbarAction = () => {
-        action.callback()
-        feedbackSnackbar.hidePopover()
-      }
-
-      actionBtn.addEventListener("click", currentSnackbarAction)
-    } else {
-      actionBtn.style.display = "none"
-    }
-
-    snackbarMessage.textContent = message
-    feedbackSnackbar.showPopover()
-
-    // Automatically hide it after 4 seconds if there's no action button
-    if (!action) {
-      snackbarTimer = setTimeout(() => {
-        feedbackSnackbar.hidePopover()
-      }, 4000)
-    }
+    const hasAction = Boolean(
+      action && action.text && typeof action.callback === "function",
+    )
+    const modal =
+      document.activeElement?.closest("dialog:modal") ??
+      document.querySelector("dialog:modal")
+    const targetToaster =
+      modal?.querySelector("opui-toaster") ?? "feedback-toaster"
+    toast(message, {
+      toaster: targetToaster,
+      duration: hasAction ? Infinity : 4000,
+      action: hasAction
+        ? {
+            label: action.text,
+            onClick: () => action.callback(),
+          }
+        : undefined,
+    })
   }
 
   function getOrdinal(n) {
@@ -2705,16 +2703,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     let hasErrors = false
 
     nameInputs.forEach((input) => {
-      const field = input.closest(".field")
+      const field = input.closest(".ui-field")
+      if (!field) return
       const currentName = input.value.trim()
       const isDuplicate = duplicateNames.has(currentName) && currentName !== ""
       const isEmpty = currentName === ""
+      const errorId = `${input.id}-end-text`
 
       // Clear previous error states and messages first
-      field.classList.remove("error")
-      const existingError = field.querySelector(
-        ".supporting-text.error-message",
-      )
+      input.removeAttribute("aria-invalid")
+      input.removeAttribute("aria-describedby")
+      const existingError = field.querySelector(".ui-end-text.error-message")
       if (existingError) {
         existingError.remove()
       }
@@ -2729,9 +2728,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       if (errorMessage) {
-        field.classList.add("error")
+        input.setAttribute("aria-invalid", "true")
+        input.setAttribute("aria-describedby", errorId)
         const errorText = document.createElement("span")
-        errorText.className = "supporting-text error-message"
+        errorText.id = errorId
+        errorText.className = "ui-end-text error-message"
         errorText.textContent = errorMessage
         field.appendChild(errorText)
       }
@@ -4007,12 +4008,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
       const colors = []
 
-      const rawValue = themeHueSelect.value // Get the raw value, e.g. "var(--oklch-indigo)"
-      const themeHuePropName = rawValue.slice(4, -1) // Extract the CSS variable name, e.g. "--oklch-indigo"
-      const themeHueStringValue = getComputedStyle(
-        document.documentElement,
-      ).getPropertyValue(themeHuePropName) // Look up the value of the clean property name.
-      const selectedHue = parseFloat(themeHueStringValue) // Convert to a number
+      const parsedHue = parseFloat(selectedTheme)
+      const selectedHue = Number.isFinite(parsedHue) ? parsedHue : 270
 
       // To prevent player colors from being too close to the theme color,
       // we exclude a 120-degree arc around the theme color (selectedHue ± 60).
@@ -4025,7 +4022,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       for (let i = 0; i < MAX_PLAYERS; i++) {
         const hue = (selectedHue + startAngle + i * hueStep) % 360
-        const color = `oklch(from var(--color-6) l c ${hue.toFixed(2)})`
+        const color = `oklch(from var(--ui-color-6) l c ${hue.toFixed(2)})`
         colors.push(color)
       }
 
@@ -4284,7 +4281,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             : !isTwoPlayers
       }
       darkModeToggle.checked = settings.darkMode === true
-      themeHueSelect.value = settings.themeHue || "var(--oklch-indigo)"
+      const validHueOptions = new Set(
+        Array.from(themeHueSelect.options).map((opt) => opt.value),
+      )
+      themeHueSelect.value = validHueOptions.has(settings.themeHue)
+        ? settings.themeHue
+        : "270"
 
       // Set the correct game mode button and panel
       updateGameModeHint(settings.gameMode || "Conquest")
@@ -4414,20 +4416,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Handle Dark/Light mode class
     if (isDarkMode) {
-      htmlElement.classList.remove("light")
-      htmlElement.classList.add("dark")
+      htmlElement.classList.remove("ui-light")
+      htmlElement.classList.add("ui-dark")
     } else {
-      htmlElement.classList.remove("dark")
-      htmlElement.classList.add("light")
+      htmlElement.classList.remove("ui-dark")
+      htmlElement.classList.add("ui-light")
     }
 
-    // Handle Color/B&W mode class
+    // Handle Color/B&W mode
     if (selectedTheme === "bw") {
       htmlElement.classList.add("theme-bw")
-      htmlElement.style.removeProperty("--palette-hue")
+      htmlElement.style.removeProperty("--ui-palette-hue")
+      htmlElement.style.removeProperty("--ui-palette-chroma")
+      htmlElement.style.removeProperty("--ui-gray-chroma")
     } else {
       htmlElement.classList.remove("theme-bw")
-      htmlElement.style.setProperty("--palette-hue", selectedTheme)
+      htmlElement.style.removeProperty("--ui-palette-chroma")
+      htmlElement.style.removeProperty("--ui-gray-chroma")
+      htmlElement.style.setProperty("--ui-palette-hue", selectedTheme)
     }
 
     // Dynamically update player symbol badges in setup if present
@@ -4931,20 +4937,26 @@ document.addEventListener("DOMContentLoaded", async () => {
       const badge = document.createElement("span")
       badge.className = "player-symbol-badge"
       const colorIdx = player.colorIndex !== undefined ? player.colorIndex : index
-      badge.style.backgroundColor = colors[colorIdx] || "var(--primary)"
+      badge.style.backgroundColor = colors[colorIdx] || "var(--ui-primary)"
       badge.textContent = playerSymbols[index] || `${index + 1}`
       badge.title = `Player ${index + 1}: ${playerSymbols[index] || ""}`
 
       // 3. Name Field
-      const field = document.createElement("label")
-      field.className = "field player-name-field"
+      const inputId = `player-name-${index}`
+      const field = document.createElement("div")
+      field.className = "ui-field player-name-field"
 
-      const label = document.createElement("span")
-      label.className = "label"
+      const label = document.createElement("label")
+      label.className = "ui-label"
+      label.htmlFor = inputId
       label.textContent = `Player ${index + 1} Name`
+
+      const fieldContainer = document.createElement("span")
+      fieldContainer.className = "ui-field-container"
 
       const input = document.createElement("input")
       input.type = "text"
+      input.id = inputId
       input.className = "player-name-input"
       input.setAttribute("list", "player-list-data")
       input.value = player.name
@@ -4960,8 +4972,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         precachePlayerTurnAudios()
       })
 
+      fieldContainer.appendChild(input)
       field.appendChild(label)
-      field.appendChild(input)
+      field.appendChild(fieldContainer)
 
       // 4. Stacked Chevrons
       const reorderGroup = document.createElement("div")
@@ -4991,7 +5004,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       // 5. Remove Button
       const removeBtn = document.createElement("button")
       removeBtn.type = "button"
-      removeBtn.className = "icon-button remove-player-btn"
+      removeBtn.className = "ui-button ui-round ui-x-small remove-player-btn"
       removeBtn.setAttribute("aria-label", `Remove Player ${index + 1}`)
       removeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
 
@@ -5050,7 +5063,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       visibleEntries = [allSeriesEntries[0]]
     }
 
-    bookSelectEl.innerHTML = ""
+    clearSelectOptions(bookSelectEl)
     visibleEntries.forEach(([slug, obj]) => {
       const opt = document.createElement("option")
       opt.value = slug
@@ -5104,12 +5117,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         item.title = "At least one book must remain visible."
       }
 
+      const bookTitle = obj.name || (window.SharedClassSync ? window.SharedClassSync.toSeriesDisplayName(slug) : slug)
+
       const textSpan = document.createElement("span")
       textSpan.className = "book-title"
-      textSpan.textContent = obj.name || (window.SharedClassSync ? window.SharedClassSync.toSeriesDisplayName(slug) : slug)
+      textSpan.textContent = bookTitle
 
       const switchLabel = document.createElement("label")
-      switchLabel.className = "switch"
+      switchLabel.className = "ui-switch"
 
       const chk = document.createElement("input")
       chk.type = "checkbox"
@@ -5117,6 +5132,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       chk.checked = isVisible
       chk.disabled = isLastRemaining
       chk.className = "book-visibility-checkbox"
+
+      const srLabel = document.createElement("span")
+      srLabel.className = "ui-sr-only"
+      srLabel.textContent = `Show ${bookTitle}`
 
       chk.addEventListener("change", async () => {
         let currentHidden = window.SharedClassSync ? [...window.SharedClassSync.getHiddenBooks()] : []
@@ -5143,6 +5162,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       })
 
       switchLabel.appendChild(chk)
+      switchLabel.appendChild(srLabel)
       item.appendChild(textSpan)
       item.appendChild(switchLabel)
       manageBooksList.appendChild(item)
@@ -5547,7 +5567,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       dialogTitle.innerHTML = `Game Over`
     }
 
-    let winnerHTML = `<h3 class="h4 winner-text">${winnerText}</h3>`
+    let winnerHTML = `<h3 class="ui-h4 winner-text">${winnerText}</h3>`
     let equalTurnsHTML = ""
     if (gameState.endedDueToEqualTurns) {
       equalTurnsHTML = `<p class="equal-turns-notice">There are no more equal turns.</p>`
@@ -5670,7 +5690,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // Reset theme color dropdown and trigger the change
-    // themeHueSelect.value = "var(--oklch-indigo)"
+    // themeHueSelect.value = "270"
     // themeHueSelect.dispatchEvent(new Event("change"))
 
     // Reset game mode to Conquest
@@ -5797,16 +5817,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       nameEl.textContent = setName
 
       const actionsEl = document.createElement("div")
-      actionsEl.className = "button-group"
+      actionsEl.className = "ui-layout-row ui-gap-small"
 
       const loadBtn = document.createElement("button")
+      loadBtn.type = "button"
       loadBtn.textContent = "Load"
-      loadBtn.className = "button tonal small"
+      loadBtn.className = "ui-button ui-tonal ui-small"
       loadBtn.onclick = () => handleLoadSet(setName)
 
       const deleteBtn = document.createElement("button")
+      deleteBtn.type = "button"
       deleteBtn.textContent = "Delete"
-      deleteBtn.className = "button outlined small"
+      deleteBtn.className = "ui-button ui-outlined ui-small"
       deleteBtn.onclick = () => handleDeleteSet(setName)
 
       actionsEl.appendChild(loadBtn)
