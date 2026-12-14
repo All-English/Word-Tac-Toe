@@ -3356,10 +3356,72 @@
     return wordAudioManifestPromise;
   }
 
+  let cachedWinnerAudioManifest = null;
+  let winnerAudioManifestPromise = null;
+
+  async function loadWinnerAudioManifest() {
+    if (cachedWinnerAudioManifest) return cachedWinnerAudioManifest;
+    if (winnerAudioManifestPromise) return winnerAudioManifestPromise;
+    const base = getMediaBase().replace(/\/$/, '');
+    winnerAudioManifestPromise = (async () => {
+      try {
+        const res = await fetch(`${base}/audio/winners/manifest.json`, { cache: 'default' });
+        if (res.ok) {
+          cachedWinnerAudioManifest = await res.json();
+          return cachedWinnerAudioManifest;
+        }
+      } catch (e) {}
+      return null;
+    })();
+    return winnerAudioManifestPromise;
+  }
+
+  let cachedFeedbackAudioManifest = null;
+  let feedbackAudioManifestPromise = null;
+
+  async function loadFeedbackAudioManifest() {
+    if (cachedFeedbackAudioManifest) return cachedFeedbackAudioManifest;
+    if (feedbackAudioManifestPromise) return feedbackAudioManifestPromise;
+    const base = getMediaBase().replace(/\/$/, '');
+    feedbackAudioManifestPromise = (async () => {
+      try {
+        const res = await fetch(`${base}/audio/feedback/manifest.json`, { cache: 'default' });
+        if (res.ok) {
+          cachedFeedbackAudioManifest = await res.json();
+          return cachedFeedbackAudioManifest;
+        }
+      } catch (e) {}
+      return null;
+    })();
+    return feedbackAudioManifestPromise;
+  }
+
+  let cachedPirateWordAudioManifest = null;
+  let pirateWordAudioManifestPromise = null;
+
+  async function loadPirateWordAudioManifest() {
+    if (cachedPirateWordAudioManifest) return cachedPirateWordAudioManifest;
+    if (pirateWordAudioManifestPromise) return pirateWordAudioManifestPromise;
+    const base = getMediaBase().replace(/\/$/, '');
+    pirateWordAudioManifestPromise = (async () => {
+      try {
+        const res = await fetch(`${base}/audio/pirate_words/manifest.json`, { cache: 'default' });
+        if (res.ok) {
+          cachedPirateWordAudioManifest = await res.json();
+          return cachedPirateWordAudioManifest;
+        }
+      } catch (e) {}
+      return null;
+    })();
+    return pirateWordAudioManifestPromise;
+  }
+
   // Pre-load manifests immediately in browser environment so extra variations are available right away
   if (typeof window !== 'undefined') {
     loadPlayerAudioManifest().catch(() => {});
     loadWordAudioManifest().catch(() => {});
+    loadWinnerAudioManifest().catch(() => {});
+    loadFeedbackAudioManifest().catch(() => {});
   }
 
   const APPROVED_TURN_VOICES = [
@@ -3422,6 +3484,34 @@
       tag: 'encouraging',
       phrase: (name) => `Go for it, ${name}!`,
       prompt: (name) => `[encouraging] Go for it, ${name}!`
+    },
+    {
+      version: 7,
+      style: 'excited',
+      tag: 'excited',
+      phrase: (name) => `Next up, ${name}!`,
+      prompt: (name) => `[excited] Next up, ${name}!`
+    },
+    {
+      version: 8,
+      style: 'cheerful',
+      tag: 'cheerful',
+      phrase: (name) => `Step right up, ${name}!`,
+      prompt: (name) => `[cheerful] Step right up, ${name}!`
+    },
+    {
+      version: 9,
+      style: 'playful',
+      tag: 'playful',
+      phrase: (name) => `Let's go, ${name}!`,
+      prompt: (name) => `[playful] Let's go, ${name}!`
+    },
+    {
+      version: 10,
+      style: 'friendly',
+      tag: 'friendly',
+      phrase: (name) => `Over to you, ${name}!`,
+      prompt: (name) => `[friendly] Over to you, ${name}!`
     }
   ];
 
@@ -3513,8 +3603,260 @@
       `${base}/audio/players/${slug}_v3.mp3`,
       `${base}/audio/players/${slug}_v4.mp3`,
       `${base}/audio/players/${slug}_v5.mp3`,
-      `${base}/audio/players/${slug}_v6.mp3`
+      `${base}/audio/players/${slug}_v6.mp3`,
+      `${base}/audio/players/${slug}_v7.mp3`,
+      `${base}/audio/players/${slug}_v8.mp3`,
+      `${base}/audio/players/${slug}_v9.mp3`,
+      `${base}/audio/players/${slug}_v10.mp3`
     ];
+  }
+
+  const FEEDBACK_FALLBACK_SLUGS = {
+    praise: ['awesome', 'great_job', 'nailed_it', 'fantastic', 'nice_reading', 'brilliant'],
+    streak: ['two_in_a_row', 'three_in_a_row', 'on_a_roll', 'unstoppable', 'what_a_streak', 'on_fire'],
+    try_again: ['almost', 'so_close', 'nice_try', 'next_time', 'oops_try_again', 'good_effort']
+  };
+
+  function getPlayerWinnerAudioUrls(playerName) {
+    const slug = toPlayerSlug(playerName);
+    if (!slug) return [];
+    const base = getMediaBase().replace(/\/$/, '');
+
+    if (cachedWinnerAudioManifest && cachedWinnerAudioManifest.students) {
+      const studentData = cachedWinnerAudioManifest.students[playerName] ||
+        Object.values(cachedWinnerAudioManifest.students).find(s => s.slug === slug);
+      if (studentData && Array.isArray(studentData.variations) && studentData.variations.length > 0) {
+        return studentData.variations.map(v => `${base}/audio/winners/${v.file}`);
+      }
+      return [];
+    }
+
+    return [
+      `${base}/audio/winners/${slug}_win1.mp3`,
+      `${base}/audio/winners/${slug}_win2.mp3`,
+      `${base}/audio/winners/${slug}_win3.mp3`,
+      `${base}/audio/winners/${slug}_win4.mp3`
+    ];
+  }
+
+  function getTieWinnerAudioUrls() {
+    const base = getMediaBase().replace(/\/$/, '');
+    if (cachedWinnerAudioManifest && Array.isArray(cachedWinnerAudioManifest.tie) && cachedWinnerAudioManifest.tie.length > 0) {
+      return cachedWinnerAudioManifest.tie.map(v => `${base}/audio/winners/${v.file}`);
+    }
+    return Array.from({ length: 10 }, (_, i) => `${base}/audio/winners/tie_v${i + 1}.mp3`);
+  }
+
+  function getFeedbackAudioUrls(category, phraseSlug = null) {
+    const cleanCat = String(category || '').trim().toLowerCase();
+    if (!cleanCat) return [];
+    const base = getMediaBase().replace(/\/$/, '');
+    const slugFilter = phraseSlug === null || phraseSlug === undefined
+      ? null
+      : new Set((Array.isArray(phraseSlug) ? phraseSlug : [phraseSlug]).map(s => String(s || '').trim().toLowerCase()).filter(Boolean));
+
+    if (cachedFeedbackAudioManifest && cachedFeedbackAudioManifest.categories) {
+      const catMap = cachedFeedbackAudioManifest.categories[cleanCat];
+      if (!catMap) return [];
+      const urls = [];
+      for (const [slug, entry] of Object.entries(catMap)) {
+        if (slugFilter && !slugFilter.has(slug.toLowerCase())) continue;
+        for (const v of (entry.variations || [])) {
+          if (v && v.file) {
+            urls.push(`${base}/audio/feedback/${cleanCat}/${v.file}`);
+          }
+        }
+      }
+      return urls;
+    }
+
+    const fallbackSlugs = FEEDBACK_FALLBACK_SLUGS[cleanCat] || [];
+    const urls = [];
+    for (const slug of fallbackSlugs) {
+      if (slugFilter && !slugFilter.has(slug)) continue;
+      for (let v = 1; v <= 8; v++) {
+        urls.push(`${base}/audio/feedback/${cleanCat}/${slug}_v${v}.mp3`);
+      }
+    }
+    return urls;
+  }
+
+  function getPirateWordAudioUrls(word) {
+    const slug = toWordSlug(word);
+    if (!slug) return [];
+    const base = getMediaBase().replace(/\/$/, '');
+
+    if (cachedPirateWordAudioManifest && cachedPirateWordAudioManifest.words) {
+      const entry = cachedPirateWordAudioManifest.words[slug];
+      if (entry && Array.isArray(entry.variations) && entry.variations.length > 0) {
+        return entry.variations.map(v => `${base}/audio/pirate_words/${v.file}`);
+      }
+      return [];
+    }
+
+    return [
+      `${base}/audio/pirate_words/${slug}_v1.mp3`,
+      `${base}/audio/pirate_words/${slug}_v2.mp3`
+    ];
+  }
+
+  const sharedAudioPlaybackPools = new Map();
+  let activeWinnerPlayback = null;
+  let activeFeedbackPlayback = null;
+
+  function shuffleAudioCandidates(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pickExhaustiveAudioOrder(poolKey, urls) {
+    if (!Array.isArray(urls) || urls.length === 0) return [];
+    const cleanUrls = urls.filter(Boolean);
+    if (cleanUrls.length <= 1) return cleanUrls;
+
+    const sig = [...cleanUrls].sort().join('|');
+    let entry = sharedAudioPlaybackPools.get(poolKey);
+    if (!entry || entry.sig !== sig) {
+      entry = { sig, remaining: shuffleAudioCandidates(cleanUrls), lastUrl: null };
+      sharedAudioPlaybackPools.set(poolKey, entry);
+    }
+
+    if (entry.remaining.length === 0) {
+      entry.remaining = shuffleAudioCandidates(cleanUrls);
+      if (entry.remaining.length > 1 && entry.remaining[0] === entry.lastUrl) {
+        const swapIdx = 1 + Math.floor(Math.random() * (entry.remaining.length - 1));
+        [entry.remaining[0], entry.remaining[swapIdx]] = [entry.remaining[swapIdx], entry.remaining[0]];
+      }
+    }
+
+    const first = entry.remaining.shift();
+    entry.lastUrl = first;
+    const rest = shuffleAudioCandidates(cleanUrls.filter(u => u !== first));
+    return [first, ...rest];
+  }
+
+  function stopManagedPlayback(currentPlayback) {
+    if (!currentPlayback) return null;
+    currentPlayback.cancelled = true;
+    if (currentPlayback.audio) {
+      try {
+        currentPlayback.audio.pause();
+        currentPlayback.audio.currentTime = 0;
+      } catch (e) {}
+    }
+    if (typeof currentPlayback.resolve === 'function') {
+      currentPlayback.resolve(false);
+    }
+    return null;
+  }
+
+  function stopWinnerAudio() {
+    activeWinnerPlayback = stopManagedPlayback(activeWinnerPlayback);
+  }
+
+  function stopFeedbackAudio() {
+    activeFeedbackPlayback = stopManagedPlayback(activeFeedbackPlayback);
+  }
+
+  function playManagedAudioUrl(url, playbackState, volume) {
+    return new Promise((resolve) => {
+      if (typeof Audio === 'undefined' || playbackState.cancelled) {
+        resolve(false);
+        return;
+      }
+      let settled = false;
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        if (playbackState.resolve === cancelResolve) {
+          playbackState.resolve = null;
+        }
+        resolve(ok);
+      };
+      const cancelResolve = () => done(false);
+      playbackState.resolve = cancelResolve;
+
+      try {
+        const audio = new Audio(url);
+        audio.volume = volume;
+        playbackState.audio = audio;
+        audio.addEventListener('ended', () => done(true), { once: true });
+        audio.addEventListener('error', () => done(false), { once: true });
+        audio.play().catch(() => done(false));
+      } catch (e) {
+        done(false);
+      }
+    });
+  }
+
+  async function playManagedCandidates(poolKey, urls, kind, volume = 1.0) {
+    const ordered = pickExhaustiveAudioOrder(poolKey, urls);
+    if (ordered.length === 0) return false;
+
+    const playbackState = { audio: null, cancelled: false, resolve: null };
+    if (kind === 'winner') {
+      stopWinnerAudio();
+      activeWinnerPlayback = playbackState;
+    } else {
+      stopFeedbackAudio();
+      activeFeedbackPlayback = playbackState;
+    }
+
+    for (const url of ordered) {
+      if (playbackState.cancelled) return false;
+      const ok = await playManagedAudioUrl(url, playbackState, volume);
+      if (playbackState.cancelled) return false;
+      if (ok) {
+        if (kind === 'winner' && activeWinnerPlayback === playbackState) activeWinnerPlayback = null;
+        if (kind === 'feedback' && activeFeedbackPlayback === playbackState) activeFeedbackPlayback = null;
+        return true;
+      }
+    }
+
+    if (kind === 'winner' && activeWinnerPlayback === playbackState) activeWinnerPlayback = null;
+    if (kind === 'feedback' && activeFeedbackPlayback === playbackState) activeFeedbackPlayback = null;
+    return false;
+  }
+
+  async function playWinnerAnnouncement(winnerNames, { enabled = true, volume = 1.0 } = {}) {
+    if (!enabled || typeof Audio === 'undefined') return false;
+    await loadWinnerAudioManifest().catch(() => {});
+
+    const names = Array.isArray(winnerNames)
+      ? winnerNames.map(n => String(n || '').trim()).filter(Boolean)
+      : (winnerNames ? [String(winnerNames).trim()].filter(Boolean) : []);
+
+    let urls = [];
+    let poolKey = 'winner:__tie__';
+    if (names.length === 1) {
+      urls = getPlayerWinnerAudioUrls(names[0]);
+      poolKey = `winner:${toPlayerSlug(names[0])}`;
+    }
+    if (urls.length === 0) {
+      urls = getTieWinnerAudioUrls();
+      poolKey = 'winner:__tie__';
+    }
+
+    return playManagedCandidates(poolKey, urls, 'winner', volume);
+  }
+
+  async function playFeedbackAudio(category, { phraseSlug = null, enabled = true, volume = 0.9 } = {}) {
+    if (!enabled || typeof Audio === 'undefined') return false;
+    await loadFeedbackAudioManifest().catch(() => {});
+
+    const urls = getFeedbackAudioUrls(category, phraseSlug);
+    if (urls.length === 0) return false;
+
+    const slugKey = Array.isArray(phraseSlug)
+      ? phraseSlug.map(s => String(s || '').trim().toLowerCase()).sort().join(',')
+      : (phraseSlug ? String(phraseSlug).trim().toLowerCase() : 'all');
+    const poolKey = `feedback:${String(category || '').trim().toLowerCase()}:${slugKey}`;
+
+    return playManagedCandidates(poolKey, urls, 'feedback', volume);
   }
 
   function toWordSlug(word) {
@@ -3790,6 +4132,17 @@
     getOfficialWordAudioUrl,
     getWordAudioUrls,
     loadWordAudioManifest,
-    loadPlayerAudioManifest
+    loadPlayerAudioManifest,
+    loadWinnerAudioManifest,
+    getPlayerWinnerAudioUrls,
+    getTieWinnerAudioUrls,
+    playWinnerAnnouncement,
+    stopWinnerAudio,
+    loadFeedbackAudioManifest,
+    getFeedbackAudioUrls,
+    playFeedbackAudio,
+    stopFeedbackAudio,
+    loadPirateWordAudioManifest,
+    getPirateWordAudioUrls
   };
 });

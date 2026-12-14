@@ -1466,10 +1466,47 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Reset turn click state for the next player
       currentTurnCellClicked = false
 
-      // Wait for sound chimes to finish before playing next turn's announcement
-      soundPromise.then(() => {
+      // Wait for sound chimes to finish before playing optional feedback and next turn's announcement
+      soundPromise.then(async () => {
         // Double check they didn't click another cell in the meantime
         if (currentTurnCellClicked) return
+
+        const canPlayFeedback =
+          gameState.pronounceWords &&
+          !gameState.isMuted &&
+          typeof window !== "undefined" &&
+          window.SharedClassSync?.playFeedbackAudio
+
+        if (canPlayFeedback) {
+          if (gameState.gameMode === "Survivor" && pointsScored > 0) {
+            await window.SharedClassSync.playFeedbackAudio("try_again", { enabled: true })
+            if (!currentTurnCellClicked) announceCurrentPlayerTurnWithDelay(350)
+            return
+          }
+          if (gameState.gameMode === "Stealth" && pointsScored > 0) {
+            await window.SharedClassSync.playFeedbackAudio("try_again", { enabled: true })
+            if (!currentTurnCellClicked) announceCurrentPlayerTurnWithDelay(350)
+            return
+          }
+          if (pointsScored >= 2) {
+            const streakSlugs =
+              pointsScored === 2
+                ? ["two_in_a_row", "on_a_roll", "what_a_streak"]
+                : ["three_in_a_row", "unstoppable", "on_fire"]
+            await window.SharedClassSync.playFeedbackAudio("streak", {
+              phraseSlug: streakSlugs,
+              enabled: true,
+            })
+            if (!currentTurnCellClicked) announceCurrentPlayerTurnWithDelay(350)
+            return
+          }
+          if (pointsScored === 1 || blockPoints > 0) {
+            await window.SharedClassSync.playFeedbackAudio("praise", { enabled: true })
+            if (!currentTurnCellClicked) announceCurrentPlayerTurnWithDelay(350)
+            return
+          }
+        }
+
         announceCurrentPlayerTurnWithDelay(500)
       })
     }
@@ -2804,6 +2841,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         playingTurnAudio.currentTime = 0
       } catch (e) {}
       playingTurnAudio = null
+    }
+    if (typeof window !== "undefined") {
+      window.SharedClassSync?.stopWinnerAudio?.()
+      window.SharedClassSync?.stopFeedbackAudio?.()
     }
   }
 
@@ -5635,9 +5676,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     dialogContent.innerHTML = winnerHTML + equalTurnsHTML + finalScoresHTML
 
+    const winnerNames = winnerIds
+      .map((id) => gameState.players.find((p) => p.id === id)?.name)
+      .filter(Boolean)
+
     setTimeout(() => {
       playSound("gameOver")
       gameDialog.showModal()
+      if (gameState.pronounceWords && !gameState.isMuted) {
+        setTimeout(() => {
+          if (gameDialog.open && gameState.pronounceWords && !gameState.isMuted) {
+            window.SharedClassSync?.playWinnerAnnouncement?.(winnerNames, { enabled: true })
+          }
+        }, 650)
+      }
     }, 1500)
   }
 
